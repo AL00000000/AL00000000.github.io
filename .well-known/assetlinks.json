@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.al00000000.hayaoshiquiz",
+        "sha256_cert_fingerprints": ["E2:39:29:2B:EE:BE:18:C0:27:07:C2:28:7C:56:2D:1F:2C:87:65:46:3E:33:2E:69:F5:35:F1:72:28:47:7D:36"]
+      }
+    }]
