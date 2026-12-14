@@ -26,7 +26,7 @@ section{padding:30px 0 6px}
 h2{margin:0 0 14px;font-size:1.35rem}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 li{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-li:hover{border-color:var(--accent)}
+li:not(.nolink):hover{border-color:var(--accent)}
 li:focus-within{border-color:var(--accent)}
 .cover{display:block;width:100%;aspect-ratio:16/9}
 .body{padding:12px 14px 0;flex:1}
@@ -38,6 +38,7 @@ h3 a:focus-visible::after{outline:3px solid var(--accent);outline-offset:-3px}
 .body p{margin:4px 0 0;font-size:.9rem;color:var(--sub)}
 .foot{padding:6px 14px 12px;font-size:.84rem}
 .url{position:relative;z-index:1;display:block;padding:4px 0;color:var(--accent);line-height:1.45;word-break:break-all;text-underline-offset:3px}
+.private{display:block;padding:4px 0;color:var(--sub)}
 .url:focus-visible,nav a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:8px}
 footer{margin:36px 0 28px;color:var(--sub);font-size:.82rem}
 @media (max-width:540px){
@@ -59,9 +60,14 @@ footer{margin:36px 0 28px;color:var(--sub);font-size:.82rem}
 <footer class="wrap">個人が作った非公式のファンゲームを含みます。ポケモン関連のゲームは、株式会社ポケモン・任天堂などとは関係ありません。</footer>
 <script>
 // ゲームを足すときは GAMES に1件足すだけ。cats に2つ書くと両方のジャンルに出る。
+// path を書かないと、リンクもURLも出さずに「作ったもの」として名前だけ載せる（このファイルは公開なので、載せないURLはここにも書かない）。
 const CATS = [["board", "ボドゲ系"], ["pokemon", "ポケモン系"], ["quiz", "クイズ系"]];
 const BASE = "https://al00000000.github.io/";
 const GAMES = [
+  { name: "コードネーム", cats: ["board"], who: "2チーム戦", art: "grid",
+    desc: "ヒント1語と数字で、味方のことばだけを当てる。" },
+  { name: "コードネーム ポケモンお題", cats: ["board", "pokemon"], who: "2チーム戦", art: "gridPoke",
+    desc: "盤面の25語がポケモン関連のことばになる版。" },
   { name: "もののけ百灯", path: "mononoke-hyakuto/", cats: ["board"], who: "2〜5人・CPUあり", art: "lantern",
     desc: "手札を減らして、残った札の点をなるべく少なくするカードゲーム。" },
   { name: "ワードウルフ", path: "word-wolf/", cats: ["board"], who: "3人から", art: "wolf",
@@ -88,6 +94,8 @@ const buzzer = (bg, base, top, hi) => R(0, 0, 160, 90, bg, 0) + R(42, 60, 76, 16
   `<path d="M52 60a28 28 0 0 1 56 0z" fill="${top}"/><path d="M62 50a20 20 0 0 1 12-11" stroke="${hi}" stroke-width="4" fill="none" stroke-linecap="round"/>` +
   `<g stroke="${hi}" stroke-width="3.5" stroke-linecap="round"><path d="M80 14v8M48 24l5 6M112 24l-5 6"/></g>`;
 const ART = {
+  grid: () => board("#2b3440", "brnbnrbknrnbrrbbnrnbrbnrb", { b: "#4d8fd1", r: "#dc5f57", n: "#e6dcc4", k: "#0c0f12" }),
+  gridPoke: () => board("#23604f", "rnbbnbrnrbnbkrnrbrnbbnbrn", { b: "#58a6dd", r: "#ee7a5f", n: "#f3ecd2", k: "#0d231d" }),
   lantern: () => R(0, 0, 160, 90, "#16243a", 0) + [[40, 48, "#ec8a22"], [80, 38, "#c6372c"], [120, 48, "#128a86"]].map(([x, y, f]) =>
     `<path d="M${x} 0V${y - 20}" stroke="#f3e7cf" stroke-width="2"/>` + R(x - 8, y - 22, 16, 5, "#f3e7cf", 1) + `<ellipse cx="${x}" cy="${y}" rx="17" ry="19" fill="${f}"/>` +
     `<circle cx="${x - 6}" cy="${y - 3}" r="3" fill="#f3e7cf"/><circle cx="${x + 6}" cy="${y - 3}" r="3" fill="#f3e7cf"/><path d="M${x - 7} ${y + 6}q7 7 14 0" stroke="#f3e7cf" stroke-width="2.5" fill="none" stroke-linecap="round"/>` + R(x - 8, y + 17, 16, 5, "#f3e7cf", 1)).join(""),
@@ -117,9 +125,9 @@ const cover = (id) => {
 document.getElementById("nav").innerHTML = CATS.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
 document.getElementById("main").innerHTML = CATS.map(([id, label]) => `
 <section id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${label}</h2><ul>${GAMES.filter(g => g.cats.includes(id)).map(g => `
-  <li>${cover(g.art)}
-    <div class="body"><h3><a href="${g.path}">${g.name}</a></h3><p>${g.desc}</p></div>
-    <div class="foot"><span>${g.who}</span><a class="url" href="${g.path}" aria-label="${g.name}のURL">${BASE}${g.path}</a></div></li>`).join("")}</ul></section>`).join("");
+  <li${g.path ? "" : ` class="nolink"`}>${cover(g.art)}
+    <div class="body"><h3>${g.path ? `<a href="${g.path}">${g.name}</a>` : g.name}</h3><p>${g.desc}</p></div>
+    <div class="foot"><span>${g.who}</span>${g.path ? `<a class="url" href="${g.path}" aria-label="${g.name}のURL">${BASE}${g.path}</a>` : `<span class="private">身内用のため、URLは載せていません</span>`}</div></li>`).join("")}</ul></section>`).join("");
 // 一覧はあとから描くので、#quiz などを付けて開かれたときはここで移動する
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
