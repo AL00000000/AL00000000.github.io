@@ -66,8 +66,6 @@ const GAMES = [
     desc: "ヒント1語と数字で、味方のことばだけを当てる。" },
   { name: "コードネーム ポケモンお題", path: "codename/pokemon.html", cats: ["board", "pokemon"], who: "2チーム戦", art: "gridPoke",
     desc: "盤面の25語がポケモン関連のことばになる版。" },
-  { name: "ことばスパイ", path: "kotoba-spy/", cats: ["board"], who: "2チーム戦", art: "spy",
-    desc: "出題者のヒントを頼りに、味方のことばをめくる連想ゲーム。" },
   { name: "もののけ百灯", path: "mononoke-hyakuto/", cats: ["board"], who: "2〜5人・CPUあり", art: "lantern",
     desc: "手札を減らして、残った札の点をなるべく少なくするカードゲーム。" },
   { name: "ワードウルフ", path: "word-wolf/", cats: ["board"], who: "3人から", art: "wolf",
@@ -96,9 +94,6 @@ const buzzer = (bg, base, top, hi) => R(0, 0, 160, 90, bg, 0) + R(42, 60, 76, 16
 const ART = {
   grid: () => board("#2b3440", "brnbnrbknrnbrrbbnrnbrbnrb", { b: "#4d8fd1", r: "#dc5f57", n: "#e6dcc4", k: "#0c0f12" }),
   gridPoke: () => board("#23604f", "rnbbnbrnrbnbkrnrbrnbbnbrn", { b: "#58a6dd", r: "#ee7a5f", n: "#f3ecd2", k: "#0d231d" }),
-  spy: () => R(0, 0, 160, 90, "#4a3558", 0) +
-    `<g transform="rotate(-9 58 46)">${R(34, 20, 46, 54, "#f2eaf5", 5)}${R(42, 31, 30, 5, "#a58bb4", 2)}${R(42, 42, 20, 5, "#a58bb4", 2)}</g>` +
-    `<circle cx="98" cy="44" r="20" fill="#f6c95c" fill-opacity=".35" stroke="#f6c95c" stroke-width="6"/><path d="M113 59l15 15" stroke="#f6c95c" stroke-width="8" stroke-linecap="round"/>`,
   lantern: () => R(0, 0, 160, 90, "#16243a", 0) + [[40, 48, "#ec8a22"], [80, 38, "#c6372c"], [120, 48, "#128a86"]].map(([x, y, f]) =>
     `<path d="M${x} 0V${y - 20}" stroke="#f3e7cf" stroke-width="2"/>` + R(x - 8, y - 22, 16, 5, "#f3e7cf", 1) + `<ellipse cx="${x}" cy="${y}" rx="17" ry="19" fill="${f}"/>` +
     `<circle cx="${x - 6}" cy="${y - 3}" r="3" fill="#f3e7cf"/><circle cx="${x + 6}" cy="${y - 3}" r="3" fill="#f3e7cf"/><path d="M${x - 7} ${y + 6}q7 7 14 0" stroke="#f3e7cf" stroke-width="2.5" fill="none" stroke-linecap="round"/>` + R(x - 8, y + 17, 16, 5, "#f3e7cf", 1)).join(""),
