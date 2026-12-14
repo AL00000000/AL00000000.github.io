@@ -36,10 +36,9 @@ h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
 h3 a:focus-visible{outline:none}
 h3 a:focus-visible::after{outline:3px solid var(--accent);outline-offset:-3px}
 .body p{margin:4px 0 0;font-size:.9rem;color:var(--sub)}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 14px;font-size:.84rem}
-.copy{position:relative;z-index:1;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
-.copy:hover{background:var(--bg)}
-.copy:focus-visible,nav a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:8px}
+.foot{padding:6px 14px 12px;font-size:.84rem}
+.url{position:relative;z-index:1;display:block;padding:4px 0;color:var(--accent);line-height:1.45;word-break:break-all;text-underline-offset:3px}
+.url:focus-visible,nav a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:8px}
 footer{margin:36px 0 28px;color:var(--sub);font-size:.82rem}
 @media (max-width:540px){
   li{display:grid;grid-template-columns:112px 1fr}
@@ -61,6 +60,7 @@ footer{margin:36px 0 28px;color:var(--sub);font-size:.82rem}
 <script>
 // ゲームを足すときは GAMES に1件足すだけ。cats に2つ書くと両方のジャンルに出る。
 const CATS = [["board", "ボドゲ系"], ["pokemon", "ポケモン系"], ["quiz", "クイズ系"]];
+const BASE = "https://al00000000.github.io/";
 const GAMES = [
   { name: "コードネーム", path: "codename/", cats: ["board"], who: "2チーム戦", art: "grid",
     desc: "ヒント1語と数字で、味方のことばだけを当てる。" },
@@ -125,18 +125,10 @@ document.getElementById("main").innerHTML = CATS.map(([id, label]) => `
 <section id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${label}</h2><ul>${GAMES.filter(g => g.cats.includes(id)).map(g => `
   <li>${cover(g.art)}
     <div class="body"><h3><a href="${g.path}">${g.name}</a></h3><p>${g.desc}</p></div>
-    <div class="foot"><span>${g.who}</span><button class="copy" type="button" data-path="${g.path}" aria-label="${g.name}のURLをコピー">URLをコピー</button></div></li>`).join("")}</ul></section>`).join("");
+    <div class="foot"><span>${g.who}</span><a class="url" href="${g.path}" aria-label="${g.name}のURL">${BASE}${g.path}</a></div></li>`).join("")}</ul></section>`).join("");
 // 一覧はあとから描くので、#quiz などを付けて開かれたときはここで移動する
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
-document.addEventListener("click", async (e) => {
-  const b = e.target.closest(".copy");
-  if (!b) return;
-  const url = new URL(b.dataset.path, location.href.split("#")[0]).href;
-  try { await navigator.clipboard.writeText(url); b.textContent = "コピーしました"; }
-  catch { prompt("このURLをコピーしてください", url); }
-  setTimeout(() => { b.textContent = "URLをコピー"; }, 1600);
-});
 </script>
 </body>
 </html>
