@@ -68,6 +68,8 @@ const GAMES = [
     desc: "盤面の25語がポケモン関連のことばになる版。" },
   { name: "ことばスパイ", path: "kotoba-spy/", cats: ["board"], who: "2チーム戦", art: "spy",
     desc: "出題者のヒントを頼りに、味方のことばをめくる連想ゲーム。" },
+  { name: "もののけ百灯", path: "mononoke-hyakuto/", cats: ["board"], who: "2〜5人・CPUあり", art: "lantern",
+    desc: "手札を減らして、残った札の点をなるべく少なくするカードゲーム。" },
   { name: "ワードウルフ", path: "word-wolf/", cats: ["board"], who: "3人から", art: "wolf",
     desc: "通話しながら、1人だけお題が違う少数派をさがす。" },
   { name: "ポケモン5文字ワードル対戦", path: "poke-wordle-battle/", cats: ["pokemon"], who: "4人まで", art: "wordle",
@@ -97,6 +99,9 @@ const ART = {
   spy: () => R(0, 0, 160, 90, "#4a3558", 0) +
     `<g transform="rotate(-9 58 46)">${R(34, 20, 46, 54, "#f2eaf5", 5)}${R(42, 31, 30, 5, "#a58bb4", 2)}${R(42, 42, 20, 5, "#a58bb4", 2)}</g>` +
     `<circle cx="98" cy="44" r="20" fill="#f6c95c" fill-opacity=".35" stroke="#f6c95c" stroke-width="6"/><path d="M113 59l15 15" stroke="#f6c95c" stroke-width="8" stroke-linecap="round"/>`,
+  lantern: () => R(0, 0, 160, 90, "#16243a", 0) + [[40, 48, "#ec8a22"], [80, 38, "#c6372c"], [120, 48, "#128a86"]].map(([x, y, f]) =>
+    `<path d="M${x} 0V${y - 20}" stroke="#f3e7cf" stroke-width="2"/>` + R(x - 8, y - 22, 16, 5, "#f3e7cf", 1) + `<ellipse cx="${x}" cy="${y}" rx="17" ry="19" fill="${f}"/>` +
+    `<circle cx="${x - 6}" cy="${y - 3}" r="3" fill="#f3e7cf"/><circle cx="${x + 6}" cy="${y - 3}" r="3" fill="#f3e7cf"/><path d="M${x - 7} ${y + 6}q7 7 14 0" stroke="#f3e7cf" stroke-width="2.5" fill="none" stroke-linecap="round"/>` + R(x - 8, y + 17, 16, 5, "#f3e7cf", 1)).join(""),
   wolf: () => R(0, 0, 160, 90, "#8a3b2e", 0) + [[34, 1], [65, 1], [96, 0], [127, 1]].map(([x, same]) => {
     const f = same ? "#f6dfc8" : "#2c1410";
     return `<circle cx="${x}" cy="38" r="10" fill="${f}"/><path d="M${x - 13} 72a13 18 0 0 1 26 0z" fill="${f}"/>` +
